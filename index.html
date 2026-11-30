@@ -5624,7 +5624,7 @@ m.querySelectorAll('button').forEach(x=>x.onclick=e=>{e.stopPropagation();try{if
     bank(v).then(B => { const d = B[id]; if (!d) { busy = false; return; } au.src = 'data:audio/mpeg;base64,' + d; au.currentTime = 0; const p = au.play(); if (p) p.catch(() => { busy = false; nextQ = null; }); });
   }
   // giọng gộp thành 3 tệp vb/g.json, vb/b.json, vb/m.json ({số: mp3 base64}) — tải sẵn lúc vào game
-  const BK = {}; const bank = v => BK[v] || (BK[v] = fetch(`vb/${v}.json`).then(r => r.json()).catch(() => ({})));
+  const BK = {}; const bank = v => BK[v] || (BK[v] = fetch(`${v}.json`).then(r => r.json()).catch(() => ({})));
   setTimeout(() => { bank('m'); if (who) bank(who); }, 1500); setTimeout(() => bank('v'), 8000);
   function scan() {
     const now = performance.now();
